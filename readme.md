@@ -1,91 +1,25 @@
-# 📱 Android Event Manager con Firebase & FCM
+# ⚡ EventSync: Arquitectura Serverless en Android
+<div align="center">Gestión de Eventos Reactiva • Sincronización Realtime • Notificaciones Inteligentes</div>
 
-Una aplicación Android nativa construida con **Kotlin y Jetpack Compose** que demuestra una arquitectura "Serverless" completa utilizando **Firebase**.
-
-El proyecto implementa un sistema de gestión de eventos con roles diferenciados (Administrador y Usuario), sincronización en tiempo real mediante Firestore y un sistema de notificaciones push bidireccional automatizado con Cloud Functions.
-
----
-
-## ✨ Características Principales
-
-### 🔐 Autenticación y Roles
-* **Login/Registro:** Autenticación mediante Firebase Auth.
-* **Seguridad:** Registro de Administradores protegido por "Contraseña Maestra".
-* **Verificación:** Bloqueo de funcionalidades hasta verificar el correo electrónico.
-
-### 👥 Perfil de Usuario (Normal)
-* **Creación de Eventos:** Envío de solicitudes de eventos para revisión.
-* **Historial de Notificaciones:** Persistencia de mensajes recibidos (Aprobaciones/Rechazos) en Firestore.
-* **Estado en Tiempo Real:** Visualización del estado de verificación.
-
-### 🛡️ Perfil de Administrador
-* **Dashboard de Control:** Acceso exclusivo a herramientas de gestión.
-* **Revisión de Eventos:** Lista de eventos pendientes con opciones para Aprobar o Rechazar y dejar feedback.
-* **Notificaciones Masivas:** Capacidad de enviar Push Notifications a todos los usuarios o a una selección específica desde la App.
-
-### ☁️ Backend & Notificaciones (Serverless)
-* **Triggers Automáticos:**
-    * Nuevo Evento (Usuario) → Notificación Push a todos los Admins (Tópico).
-    * Resolución de Evento (Admin) → Notificación Push al Usuario específico + Guardado en Historial.
-* **Cloud Functions Callable:** Función segura para que el Admin envíe mensajes masivos sin exponer las claves de FCM en el cliente.
-
----
-
-## 🛠️ Stack Tecnológico
-
-### Android (Cliente)
-* **Lenguaje:** Kotlin
-* **UI:** Jetpack Compose (Material 3)
-* **Arquitectura:** MVVM (Model-View-ViewModel) + Clean Architecture (Capas de Dominio/Data/UI)
-* **Inyección de Dependencias:** Koin
-* **Asincronía:** Coroutines & StateFlow
-* **Navegación:** Navigation Compose
-
-### Firebase (Backend)
-* **Authentication:** Gestión de identidades.
-* **Firestore Database:** Base de datos NoSQL en tiempo real.
-* **Cloud Messaging (FCM):** Envío de notificaciones push.
-* **Cloud Functions (Gen 2):** Lógica de negocio en Node.js 20.
-
----
-
-## 🚀 Configuración del Proyecto
-
-### Requisitos Previos
-* Android Studio Ladybug o superior.
-* Cuenta de Firebase (Plan Blaze para Cloud Functions, aunque incluye capa gratuita).
-* Docker (Opcional, pero recomendado para desplegar el backend).
-
-### 1. Configuración del Cliente (Android)
-1.  Clona este repositorio.
-2.  Crea un proyecto en [Firebase Console](https://console.firebase.google.com/).
-3.  Agrega una app Android y descarga el archivo `google-services.json`.
-4.  Coloca el archivo en `app/google-services.json`.
-5.  Define la contraseña maestra de administrador en tu `gradle.properties` (o variables de entorno):
-    ```properties
-    ADMIN_MASTER_PASSWORD=TuContraseñaSecreta
-    ```
-6.  Sincroniza y ejecuta la app.
-
----
-
-## ☁️ Despliegue del Backend (Cloud Functions)
-
-> **Nota Importante:** Para evitar errores de compatibilidad de versiones de Node.js entre Windows y Firebase, y problemas de corrupción de archivos (`EBADENGINE`), este proyecto utiliza **Docker** para el despliegue.
-
-### Estructura de Archivos Requerida
-La carpeta `functions/` contiene el código fuente (`index.js`). Sin embargo, por seguridad, el archivo de credenciales **NO** está incluido en el repositorio.
-
-1.  Ve a la consola de Firebase > Configuración del proyecto > Cuentas de servicio.
-2.  Genera una **Nueva clave privada**.
-3.  Renombra el archivo descargado a `service-account.json`.
-4.  Colócalo dentro de la carpeta `functions/` de este proyecto.
-
-### Pasos para Desplegar (Usando Docker)
-
-Ejecuta el siguiente comando en la raíz del proyecto (carpeta `firebase-backend` o similar) usando PowerShell o Terminal:
+# 📡 Sobre el ProyectoEsta aplicación no es solo un gestor de eventos; es una demostración técnica de una arquitectura Clean + MVVM robusta, potenciada por un backend Serverless.
+El sistema orquesta la comunicación bidireccional entre Usuarios y Administradores eliminando la necesidad de un servidor REST tradicional, delegando la lógica de negocio a Cloud Functions y la persistencia a Firestore.
+#🔄 Flujo de Trabajo y RolesEl sistema implementa una lógica de permisos estricta dividida en dos experiencias de usuario:
+## Característica
+- 👤 Usuario Estándar
+- 🛡️ Administrador (Master)AccesoRegistro Email/Pass (Req. Verificación)Protegido por Master PasswordGestiónSolicitar
+- Creación de eventosAprobar/Rechazar solicitudesVisibilidadSolo sus propios eventos y estadosDashboard global de controlComunicaciónRecibe feedback de sus eventosBroadcasting:
+-  Push a todos los usuarios
+-  ⚡ Automatización Reactiva (Backend)El sistema "escucha" cambios en la base de datos para disparar acciones sin intervención humana:Solicitud Creada (App)
+-   ➔ Firestore Trigger ➔ Notificación al Admin (FCM).Decisión Admin (App) ➔ Firestore Update ➔ Function Trigger ➔ Notificación al Usuario + Historial.Mensaje Masivo (Admin) ➔ Callable Function (Secure) ➔ Push Global.🧬
+-    ADN Tecnológico📱 Cliente Android (Modern Android Development)UI Toolkit: 100% Jetpack Compose (Material Design 3).
+  
+-    Inyección de Dependencias: Koin (Ligero y pragmático).Arquitectura: Clean Architecture (Domain / Data / Presentation) + MVVM.Concurrencia: Kotlin Coroutines & StateFlow.☁️ Infraestructura (Firebase)Auth: Gestión de identidad y claims.Firestore: NoSQL Database (Fuente de la verdad).Cloud Messaging (FCM): Motor de entrega de notificaciones.Cloud Functions (Gen 2 - Node.js 20): Cerebro lógico del backend.🔌 Guía de IntegraciónSigue estos pasos para replicar el entorno de desarrollo y producción.Fase 1: El Cliente (Android)Configuración de Firebase:Crea tu proyecto en la consola de Firebase.Descarga el google-services.json y colócalo en: app/Secretos:Define la contraseña para dar privilegios de administrador en tu gradle.properties global o del proyecto:PropertiesADMIN_MASTER_PASSWORD="Tu_Contraseña_Super_Segura"
 
 ```bash
-# Inicia un contenedor efímero de Node 20
-# La opción -v /app/functions/node_modules aísla las dependencias para evitar corrupción en Windows
-docker run --rm -it -v ${PWD}:/app -v /app/functions/node_modules -w /app node:20-slim bash
+docker run --rm -it \
+  -v ${PWD}:/app \
+  -v /app/functions/node_modules \
+  -w /app \
+  node:20-slim bash
+```
+Una vez dentro del contenedor, ejecuta npm install y firebase deploy.<div align="center">Hecho con ❤️, Kotlin y Café.</div>
